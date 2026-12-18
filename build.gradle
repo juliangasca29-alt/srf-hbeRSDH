@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+}
+
+group = 'dev.encantamientos'
+version = '1.0.0'
+
+repositories {
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    mavenCentral {
+        // paper-api solo está en el repositorio de Paper: no consultar Maven Central para él
+        // (evita el error 429 "Too Many Requests" de Maven Central en GitHub Actions).
+        content { excludeGroup 'io.papermc.paper' }
+    }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+jar {
+    archiveBaseName = 'EncantamientosInfinitos'
+}

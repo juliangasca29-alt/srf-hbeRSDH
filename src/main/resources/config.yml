@@ -1,0 +1,42 @@
+# Activa o detiene la mecánica (también desde el menú: /encantamientos).
+activo: true
+
+# --- Sistema de niveles ---
+# Acciones necesarias para pasar del nivel 0 al nivel 1 de un objeto (por ejemplo, 5 bloques con un pico).
+acciones-base: 5
+# Acciones extra que se piden por cada nivel que ya tiene el objeto.
+# Con 5 y 2: nivel 1 = 5 acciones, nivel 2 = 7, nivel 3 = 9, nivel 4 = 11...
+acciones-extra-por-nivel: 2
+
+# --- Kit inicial ---
+# Quien entra por primera vez al mundo recibe pico, hacha, pala y espada de madera y armadura completa de cuero.
+kit-inicial: true
+# Nivel que debe alcanzar cada objeto del kit para mejorar de material.
+# Herramientas: madera -> piedra -> hierro -> diamante -> netherita.
+# Armadura: cuero -> malla -> hierro -> diamante -> netherita.
+mejoras:
+  nivel-piedra: 5
+  nivel-hierro: 10
+  nivel-diamante: 20
+  nivel-netherita: 35
+
+# Nivel máximo de cada encantamiento. El juego no admite más de 255.
+nivel-maximo: 255
+
+incluir-maldiciones: false
+permitir-conflictos: false
+ignorar-creativo: true
+mostrar-mensaje: true
+sonido: true
+# Ticks mínimos entre acciones de armadura para un mismo jugador (20 ticks = 1 s).
+cooldown-armadura-ticks: 10
+
+# Grupos de objetos activos.
+categorias:
+  mineria: true
+  armas: true
+  armadura: true
+  otros: true
+
+# Encantamientos que nunca se agregan, por ejemplo: ["minecraft:mending"]
+encantamientos-desactivados: []
